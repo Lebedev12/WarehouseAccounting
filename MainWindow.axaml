@@ -32,6 +32,16 @@
 
         <StackPanel Grid.Row="1">
             <Separator></Separator>
+            <StackPanel   HorizontalAlignment="Center" Width="410">
+                <Label Content="Выберите операцию" Classes="Input" Width="300"></Label>
+                <RadioButton Classes="Input" Content="Общая стоимость товара на складе" GroupName="Operation" IsChecked="True"></RadioButton>
+                <RadioButton Classes="Input" Content="Проверить критический остаток(менее 5 шт.)" GroupName="Operation" IsChecked="True"></RadioButton>
+                <CheckBox Classes="Input" Content="Скидка 10%"></CheckBox>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2">
+            <Separator></Separator>
             <StackPanel  HorizontalAlignment="Center" Width="410">
                 <StackPanel Orientation="Horizontal">
                     <Label Content="Результат:" Classes="Result"></Label>
