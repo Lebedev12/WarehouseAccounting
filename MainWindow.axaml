@@ -5,5 +5,40 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="WarehouseAccounting.MainWindow"
         Title="WarehouseAccounting">
-    Welcome to Avalonia!
+
+    <Window.Styles>
+        <StyleInclude Source="/Styles/MyStyle.axaml"></StyleInclude>
+    </Window.Styles>
+
+    <Grid RowDefinitions="auto,auto,auto" Background="LightBlue" >
+        <StackPanel Grid.Row="0">
+            <StackPanel HorizontalAlignment="Center" Margin="20" Spacing="10" Width="410">
+                <Label Content="Введите данные" Classes="Input"></Label>
+
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="Название товара:" Classes="Input"></Label>
+                    <TextBox Classes="Input"></TextBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="Цена товара:" Classes="Input"></Label>
+                    <TextBox Classes="Input"></TextBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="Количество товара:" Classes="Input"></Label>
+                    <TextBox Classes="Input"></TextBox>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1">
+            <Separator></Separator>
+            <StackPanel  HorizontalAlignment="Center" Width="410">
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="Результат:" Classes="Result"></Label>
+                    <TextBlock></TextBlock>
+                </StackPanel>
+                <Button Content="Рассчитать" Classes="Button"></Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
 </Window>
