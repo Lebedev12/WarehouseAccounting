@@ -45,7 +45,7 @@
             <StackPanel  HorizontalAlignment="Center" Width="410">
                 <StackPanel Orientation="Horizontal">
                     <Label Content="Результат:" Classes="Result"></Label>
-                    <TextBlock x:Name="resultTextBlock"></TextBlock>
+                    <TextBlock x:Name="resultTextBlock" Classes="Input"></TextBlock>
                 </StackPanel>
                 <Button Content="Рассчитать" Classes="Button" x:Name="calculateButton" Click="calculateButton_Click"></Button>
             </StackPanel>

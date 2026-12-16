@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using System;
+using System.Diagnostics.CodeAnalysis;
 
 namespace WarehouseAccounting
 {
@@ -12,21 +13,47 @@ namespace WarehouseAccounting
 
         private void calculateButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
-            var productnametextbox = productNameTextBox.Text;
-            var productpricetextbox = Convert.ToDouble(productPriceTextBox.Text);
-            var productquantitytextbox = Convert.ToInt32(productQuantityTextBox.Text);
-            var totalcostradiobutton = totalCostRadioButton.IsChecked;
-            var criticalstockradiobutton = criticalStockRadioButton.IsChecked;
-            var discountcheckbox = discountCheckBox.IsChecked;
-
-            if (string.IsNullOrWhiteSpace(productnametextbox) || string.IsNullOrWhiteSpace(productPriceTextBox.Text) || string.IsNullOrWhiteSpace(productQuantityTextBox.Text))
+            if (string.IsNullOrWhiteSpace(productNameTextBox.Text) || string.IsNullOrWhiteSpace(productPriceTextBox.Text) || string.IsNullOrWhiteSpace(productQuantityTextBox.Text))
             {
                 resultTextBlock.Text = "Заполните все поля.";
                 return;
             }
-            if (productpricetextbox > 0 && productquantitytextbox >= 0)
+            var productnametextbox = productNameTextBox.Text;
+            if (!decimal.TryParse(productPriceTextBox.Text, out decimal productPrice) || !int.TryParse(productQuantityTextBox.Text, out int productQuantity))
             {
-                // Perform calculation logic here
+                resultTextBlock.Text = "Введите корректные данные для цены и количества.";
+                return;
+            }
+
+            var totalcost = totalCostRadioButton.IsChecked;
+            var criticalstock = criticalStockRadioButton.IsChecked;
+            var discount = discountCheckBox.IsChecked;
+
+            if (productPrice < 0 || productQuantity < 0)
+            {
+                resultTextBlock.Text = $"Введите положительные значения для цены и количества.";
+                return;
+            }
+            if (productPrice > 0 && productQuantity >= 0 && totalcost == true)
+            {
+                var sum = productPrice * productQuantity;
+                resultTextBlock.Text = $"{sum} руб." ;
+            }
+            if (productPrice > 0 && productQuantity >= 0 && totalcost == true && discount == true)
+            {
+                var sum = (productPrice * productQuantity) / 100 * 90;
+                resultTextBlock.Text = $"{sum} руб.";
+            }
+            if (productPrice > 0 && productQuantity >= 0 && criticalstock == true)
+            {
+                if (productQuantity < 5)
+                {
+                    resultTextBlock.Text = "Критический уровень запасов!";
+                }
+                else
+                {
+                    resultTextBlock.Text = "Запасы в норме.";
+                }
             }
         }
     }

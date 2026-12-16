@@ -13,6 +13,12 @@
         <Setter Property="Padding" Value="5"></Setter>
         <Setter Property="Margin" Value="5,10"></Setter>
     </Style>
+    <Style Selector="TextBlock.Input">
+        <Setter Property="FontSize" Value="20"></Setter>
+        <Setter Property="FontWeight" Value="Bold"></Setter>
+
+        <Setter Property="VerticalAlignment" Value="Center"></Setter>
+    </Style>
     <Style Selector="TextBox.Input">
         <Setter Property="FontSize" Value="16"></Setter>
         <Setter Property="FontWeight" Value="Bold"></Setter>
@@ -41,9 +47,10 @@
     <Style Selector="Label.Result">
         <Setter Property="FontSize" Value="20"></Setter>
         <Setter Property="FontWeight" Value="Bold"></Setter>
-        <Setter Property="Width" Value="210"></Setter>
+
         <Setter Property="Padding" Value="5"></Setter>
         <Setter Property="Margin" Value="5,10"></Setter>
+
     </Style>
     <Style Selector="Button.Button">
         <Setter Property="FontSize" Value="16"></Setter>
