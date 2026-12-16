@@ -17,15 +17,15 @@
 
                 <StackPanel Orientation="Horizontal">
                     <Label Content="Название товара:" Classes="Input"></Label>
-                    <TextBox Classes="Input"></TextBox>
+                    <TextBox Classes="Input" x:Name="productNameTextBox"></TextBox>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <Label Content="Цена товара:" Classes="Input"></Label>
-                    <TextBox Classes="Input"></TextBox>
+                    <TextBox Classes="Input" x:Name="productPriceTextBox"></TextBox>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <Label Content="Количество товара:" Classes="Input"></Label>
-                    <TextBox Classes="Input"></TextBox>
+                    <TextBox Classes="Input" x:Name="productQuantityTextBox"></TextBox>
                 </StackPanel>
             </StackPanel>
         </StackPanel>
@@ -34,9 +34,9 @@
             <Separator></Separator>
             <StackPanel   HorizontalAlignment="Center" Width="410">
                 <Label Content="Выберите операцию" Classes="Input" Width="300"></Label>
-                <RadioButton Classes="Input" Content="Общая стоимость товара на складе" GroupName="Operation" IsChecked="True"></RadioButton>
-                <RadioButton Classes="Input" Content="Проверить критический остаток(менее 5 шт.)" GroupName="Operation" IsChecked="True"></RadioButton>
-                <CheckBox Classes="Input" Content="Скидка 10%"></CheckBox>
+                <RadioButton Classes="Input" Content="Общая стоимость товара на складе" GroupName="Operation" IsChecked="True" x:Name="totalCostRadioButton"></RadioButton>
+                <RadioButton Classes="Input" Content="Проверить критический остаток(менее 5 шт.)" GroupName="Operation" IsChecked="True" x:Name="criticalStockRadioButton"></RadioButton>
+                <CheckBox Classes="Input" Content="Скидка 10%" x:Name="discountCheckBox"></CheckBox>
             </StackPanel>
         </StackPanel>
 
@@ -45,9 +45,9 @@
             <StackPanel  HorizontalAlignment="Center" Width="410">
                 <StackPanel Orientation="Horizontal">
                     <Label Content="Результат:" Classes="Result"></Label>
-                    <TextBlock></TextBlock>
+                    <TextBlock x:Name="resultTextBlock"></TextBlock>
                 </StackPanel>
-                <Button Content="Рассчитать" Classes="Button"></Button>
+                <Button Content="Рассчитать" Classes="Button" x:Name="calculateButton" Click="calculateButton_Click"></Button>
             </StackPanel>
         </StackPanel>
     </Grid>
