@@ -54,5 +54,38 @@ namespace WarehouseAccounting
                 }
             }
         }
+        private void ToolPanel_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            if (sender == totalCostButton)
+            {
+                totalCostRadioButton.IsChecked = true;
+                criticalStockRadioButton.IsChecked = false;
+
+            }
+            if (sender == criticalStockButton)
+            {
+                criticalStockRadioButton.IsChecked = true;
+                totalCostRadioButton.IsChecked = false;
+            }
+            if (sender == discountButton)
+            {
+                if (discountCheckBox.IsChecked == true)
+                {
+                    discountCheckBox.IsChecked = false;
+                }
+                else
+                {
+                    discountCheckBox.IsChecked = true;
+                }
+
+            }
+        }
+        private void ToolPanelVisible_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            toolPanel.IsVisible = !toolPanel.IsVisible;
+        }
+
     }
 }
+
+

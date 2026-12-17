@@ -19,6 +19,9 @@
                     <MenuItem Header="Проверить критический остаток" FontWeight="Bold" ToggleType="Radio" GroupName="Operation" x:Name="criticalStockRadioButton" StaysOpenOnClick="True"/>
                     <MenuItem Header="Скидка 10%" FontWeight="Bold" ToggleType="CheckBox" x:Name="discountCheckBox" StaysOpenOnClick="True"/>
                 </MenuItem>
+                <MenuItem Header="Настройки" FontWeight="Bold">
+                    <Button Content="Скрыть/Показать панель управления" Click="ToolPanelVisible_Click"></Button>
+                </MenuItem>
                 <MenuItem Header="Помощь" FontWeight="Bold">
                     <MenuItem Header="О программе" FontWeight="Bold"/>
                 </MenuItem>
@@ -26,7 +29,13 @@
             </Menu>
         </StackPanel>
 
-        <StackPanel Grid.Row="1">
+        <StackPanel Grid.Row="1" Orientation="Horizontal" IsVisible="False" x:Name="toolPanel">
+            <Button Content="Общая стоимость товара на складе"  x:Name="totalCostButton" Click="ToolPanel_Click" Classes="ToolButton"></Button>
+            <Button Content="Проверить критический остаток"  x:Name="criticalStockButton" Click="ToolPanel_Click" Classes="ToolButton"></Button>
+            <Button Content="Скидка 10%" x:Name="discountButton" Click="ToolPanel_Click" Classes="ToolButton"></Button>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2">
             <StackPanel HorizontalAlignment="Center" Margin="20" Spacing="10" Width="410">
                 <Label Content="Введите данные" Classes="Input"></Label>
 
@@ -47,7 +56,7 @@
 
 
 
-        <StackPanel Grid.Row="2">
+        <StackPanel Grid.Row="3">
             <Separator></Separator>
             <StackPanel  HorizontalAlignment="Center" Width="410">
                 <StackPanel Orientation="Horizontal">
