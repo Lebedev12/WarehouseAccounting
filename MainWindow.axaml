@@ -10,8 +10,23 @@
         <StyleInclude Source="/Styles/MyStyle.axaml"></StyleInclude>
     </Window.Styles>
 
-    <Grid RowDefinitions="auto,auto,auto" Background="LightBlue" >
-        <StackPanel Grid.Row="0">
+    <Grid RowDefinitions="auto,auto,auto,auto" Background="PowderBlue" >
+
+        <StackPanel Grid.Row="0" Background="SkyBlue">
+            <Menu>
+                <MenuItem Header="Операции" FontWeight="Bold">
+                    <MenuItem Header="Общая стоимость товара на складе" FontWeight="Bold" ToggleType="Radio" GroupName="Operation" IsChecked="True" x:Name="totalCostRadioButton" StaysOpenOnClick="True"/>
+                    <MenuItem Header="Проверить критический остаток" FontWeight="Bold" ToggleType="Radio" GroupName="Operation" x:Name="criticalStockRadioButton" StaysOpenOnClick="True"/>
+                    <MenuItem Header="Скидка 10%" FontWeight="Bold" ToggleType="CheckBox" x:Name="discountCheckBox" StaysOpenOnClick="True"/>
+                </MenuItem>
+                <MenuItem Header="Помощь" FontWeight="Bold">
+                    <MenuItem Header="О программе" FontWeight="Bold"/>
+                </MenuItem>
+
+            </Menu>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1">
             <StackPanel HorizontalAlignment="Center" Margin="20" Spacing="10" Width="410">
                 <Label Content="Введите данные" Classes="Input"></Label>
 
@@ -30,15 +45,7 @@
             </StackPanel>
         </StackPanel>
 
-        <StackPanel Grid.Row="1">
-            <Separator></Separator>
-            <StackPanel   HorizontalAlignment="Center" Width="410">
-                <Label Content="Выберите операцию" Classes="Input" Width="300"></Label>
-                <RadioButton Classes="Input" Content="Общая стоимость товара на складе" GroupName="Operation" IsChecked="True" x:Name="totalCostRadioButton"></RadioButton>
-                <RadioButton Classes="Input" Content="Проверить критический остаток(менее 5 шт.)" GroupName="Operation" IsChecked="True" x:Name="criticalStockRadioButton"></RadioButton>
-                <CheckBox Classes="Input" Content="Скидка 10%" x:Name="discountCheckBox"></CheckBox>
-            </StackPanel>
-        </StackPanel>
+
 
         <StackPanel Grid.Row="2">
             <Separator></Separator>

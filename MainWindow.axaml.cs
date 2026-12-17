@@ -1,6 +1,4 @@
 using Avalonia.Controls;
-using System;
-using System.Diagnostics.CodeAnalysis;
 
 namespace WarehouseAccounting
 {
@@ -29,7 +27,7 @@ namespace WarehouseAccounting
             var criticalstock = criticalStockRadioButton.IsChecked;
             var discount = discountCheckBox.IsChecked;
 
-            if (productPrice < 0 || productQuantity < 0)
+            if (productPrice <= 0 || productQuantity < 0)
             {
                 resultTextBlock.Text = $"Введите положительные значения для цены и количества.";
                 return;
@@ -37,7 +35,7 @@ namespace WarehouseAccounting
             if (productPrice > 0 && productQuantity >= 0 && totalcost == true)
             {
                 var sum = productPrice * productQuantity;
-                resultTextBlock.Text = $"{sum} руб." ;
+                resultTextBlock.Text = $"{sum} руб.";
             }
             if (productPrice > 0 && productQuantity >= 0 && totalcost == true && discount == true)
             {
