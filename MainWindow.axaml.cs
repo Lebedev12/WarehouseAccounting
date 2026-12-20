@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using System.ComponentModel;
+using System.IO;
 
 
 namespace WarehouseAccounting
@@ -10,6 +11,9 @@ namespace WarehouseAccounting
         {
             InitializeComponent();
             DataContext = this;
+
+            LoadSettings();
+            ApplySettings();
         }
 
         private string result = "";
@@ -196,6 +200,8 @@ namespace WarehouseAccounting
 
                 ApplySettings();
 
+                SaveSettings();
+
             }
         }
         private void ApplySettings()
@@ -219,8 +225,39 @@ namespace WarehouseAccounting
 
             }
         }
+        private void SaveSettings()
+        {
+            using var writer = new StreamWriter("settings.txt", false);
+
+            writer.WriteLine(currentColor);
+            writer.WriteLine(currentWidth);
+        }
+
+        private void LoadSettings()
+        {
+            if (File.Exists("settings.txt"))
+            {
+                string[] lines = File.ReadAllLines("settings.txt");
+
+                if (lines.Length >= 2)
+                {
+                    if (lines[0] == "PowderBlue" || lines[0] == "White" || lines[0] == "Beige")
+                    {
+                        currentColor = lines[0];
+                    }
+
+                    if (int.TryParse(lines[1], out int width))
+                    {
+                        if (width == 600 || width == 700 || width == 800)
+                            currentWidth = width;
+                    }
+                }
+            }
+        }
+        }
+
 
     }
-}
+
 
 
