@@ -8,7 +8,9 @@
         Width="600"
         Height="450"
         WindowStartupLocation="CenterOwner"
-        Title="WarehouseAccounting">
+        Title="Учёт товара"
+        Icon="/Assets/WarehouseAccounting.ico"
+        >
 
     <Window.Styles>
         <StyleInclude Source="/Styles/MyStyle.axaml"></StyleInclude>
