@@ -181,6 +181,45 @@ namespace WarehouseAccounting
             toolPanel.IsVisible = !toolPanel.IsVisible;
         }
 
+        private string currentColor = "PowderBlue";
+        private int currentWidth = 600;
+
+        private async void Settings_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            var dialogWindow = new DialogWindow(currentColor, currentWidth);
+            await dialogWindow.ShowDialog(this);
+
+            if (dialogWindow.IsApplied)
+            {
+                currentColor = dialogWindow.ColorValue;
+                currentWidth = dialogWindow.WidthValue;
+
+                ApplySettings();
+
+            }
+        }
+        private void ApplySettings()
+        {
+            Width = currentWidth;
+
+            if (currentColor == "PowderBlue")
+            {
+                BackgroundColor.Background = Avalonia.Media.Brushes.PowderBlue;
+                MenuBackgroundColor.Background = Avalonia.Media.Brushes.SkyBlue;
+            }
+            else if (currentColor == "White")
+            {
+                BackgroundColor.Background = Avalonia.Media.Brushes.White;
+                MenuBackgroundColor.Background = Avalonia.Media.Brushes.LightGray;
+            }
+            else if (currentColor == "Beige")
+            {
+                BackgroundColor.Background = Avalonia.Media.Brushes.Beige;
+                MenuBackgroundColor.Background = Avalonia.Media.Brushes.SandyBrown;
+
+            }
+        }
+
     }
 }
 

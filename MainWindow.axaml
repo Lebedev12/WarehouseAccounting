@@ -2,40 +2,41 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="450"
         x:Class="WarehouseAccounting.MainWindow"
         x:CompileBindings="False"
+        Width="600"
+        Height="450"
+        WindowStartupLocation="CenterOwner"
         Title="WarehouseAccounting">
 
     <Window.Styles>
         <StyleInclude Source="/Styles/MyStyle.axaml"></StyleInclude>
     </Window.Styles>
 
-    <Grid RowDefinitions="auto,auto,auto,auto" Background="PowderBlue" >
+    <Grid RowDefinitions="auto,auto,auto,auto" Background="PowderBlue" x:Name="BackgroundColor">
 
-        <StackPanel Grid.Row="0" Background="SkyBlue">
+        <StackPanel Grid.Row="0" Background="SkyBlue" x:Name="MenuBackgroundColor">
             <Menu>
                 <MenuItem Header="Операции" FontWeight="Bold">
-                    <MenuItem Header="Общая стоимость товара на складе" FontWeight="Bold" ToggleType="Radio" GroupName="Operation" x:Name="totalCostRadioButton" StaysOpenOnClick="True" IsChecked="{Binding TotalCostSelected, Mode=TwoWay}"/>
-                    <MenuItem Header="Проверить критический остаток" FontWeight="Bold" ToggleType="Radio" GroupName="Operation" x:Name="criticalStockRadioButton" StaysOpenOnClick="True" IsChecked="{Binding CriticalStockSelected, Mode=TwoWay}"/>
+                    <MenuItem Header="Стоимость товара на складе" FontWeight="Bold" ToggleType="Radio" GroupName="Operation" x:Name="totalCostRadioButton" StaysOpenOnClick="True" IsChecked="{Binding TotalCostSelected, Mode=TwoWay}"/>
+                    <MenuItem Header="Критический остаток" FontWeight="Bold" ToggleType="Radio" GroupName="Operation" x:Name="criticalStockRadioButton" StaysOpenOnClick="True" IsChecked="{Binding CriticalStockSelected, Mode=TwoWay}"/>
                     <MenuItem Header="Скидка 10%" FontWeight="Bold" ToggleType="CheckBox" x:Name="discountCheckBox" StaysOpenOnClick="True" IsChecked="{Binding DiscountSelected, Mode=TwoWay}"/>
                 </MenuItem>
                 <MenuItem Header="Настройки" FontWeight="Bold">
                     <Button Content="Скрыть/Показать панель управления" Click="ToolPanelVisible_Click"></Button>
-                </MenuItem>
-                <MenuItem Header="Помощь" FontWeight="Bold">
-                    <MenuItem Header="О программе" FontWeight="Bold"/>
+                    <Button Content="Параметры" Click="Settings_Button_Click"></Button>
                 </MenuItem>
 
             </Menu>
         </StackPanel>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" IsVisible="False" x:Name="toolPanel">
-            <ToggleButton Content="Общая стоимость товара на складе"
+            <ToggleButton Content="Стоимость товара на складе"
                           IsChecked="{Binding TotalCostSelected, Mode=TwoWay}"
                           Classes="ToolButton"/>
 
-            <ToggleButton Content="Проверить критический остаток"
+            <ToggleButton Content="Критический остаток"
                           IsChecked="{Binding CriticalStockSelected, Mode=TwoWay}"
                           Classes="ToolButton"/>
 
@@ -78,7 +79,9 @@
                     <Label Content="Результат:" Classes="Result"></Label>
                     <TextBlock x:Name="resultTextBlock"
                                Classes="Input"
-                               Text="{Binding Result}"/>
+                               Text="{Binding Result}"
+                               TextWrapping="Wrap"
+                               Width="300"/>
                 </StackPanel>
             </StackPanel>
         </StackPanel>
