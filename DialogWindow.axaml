@@ -7,50 +7,78 @@
         Height="500"
         WindowStartupLocation="CenterOwner"
         x:Class="WarehouseAccounting.DialogWindow"
+        Icon="/Assets/WarehouseAccounting.ico"
         Title="Настройки">
     <Window.Styles>
         <StyleInclude Source="/Styles/MyStyle.axaml"></StyleInclude>
     </Window.Styles>
 
-    <Grid RowDefinitions="Auto, auto, Auto, auto" Background="PowderBlue" RowSpacing="10" x:Name="DialogBackgroundColor">
-        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,10,0,0">
+    <Grid RowDefinitions="Auto, auto, Auto, auto"
+          Background="PowderBlue"
+          RowSpacing="10"
+          x:Name="DialogBackgroundColor">
+        <StackPanel Grid.Row="0"
+                    HorizontalAlignment="Center"
+                    Margin="0,10,0,0">
         </StackPanel>
         <StackPanel Grid.Row="1" HorizontalAlignment="Center">
             <Label Classes="InputName" Content="Ширина окна"/>
             <StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <Label Classes="Input" Content="600"/>
-                    <RadioButton Classes="Input" GroupName="WindowSizes" IsChecked="True" x:Name="Radio600"></RadioButton>
+                    <RadioButton Classes="Input"
+                                 GroupName="WindowSizes"
+                                 IsChecked="True"
+                                 x:Name="Radio600"></RadioButton>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <Label Classes="Input" Content="700"/>
-                    <RadioButton Classes="Input" GroupName="WindowSizes" x:Name="Radio700"></RadioButton>
+                    <RadioButton Classes="Input"
+                                 GroupName="WindowSizes"
+                                 x:Name="Radio700"></RadioButton>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <Label Classes="Input" Content="800"/>
-                    <RadioButton Classes="Input" GroupName="WindowSizes" x:Name="Radio800"></RadioButton>
+                    <RadioButton Classes="Input"
+                                 GroupName="WindowSizes"
+                                 x:Name="Radio800"></RadioButton>
                 </StackPanel>
             </StackPanel>
             <StackPanel>
                 <Label Classes="InputName" Content="Задний фон"/>
                 <StackPanel Orientation="Horizontal">
                     <Label Classes="Input" Content="Небесно-голубой"/>
-                    <RadioButton Classes="Input" GroupName="Background" IsChecked="True" x:Name="RadioPowderBlue"></RadioButton>
+                    <RadioButton Classes="Input"
+                                 GroupName="Background"
+                                 IsChecked="True"
+                                 x:Name="RadioPowderBlue"></RadioButton>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <Label Classes="Input" Content="Белый"/>
-                    <RadioButton Classes="Input" GroupName="Background" x:Name="RadioWhite"></RadioButton>
+                    <RadioButton Classes="Input"
+                                 GroupName="Background"
+                                 x:Name="RadioWhite"></RadioButton>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <Label Classes="Input" Content="Бежевый"/>
-                    <RadioButton Classes="Input" GroupName="Background" x:Name="RadioBeige"></RadioButton>
+                    <RadioButton Classes="Input"
+                                 GroupName="Background"
+                                 x:Name="RadioBeige"></RadioButton>
                 </StackPanel>
             </StackPanel>
         </StackPanel>
 
         <StackPanel Grid.Row="2" HorizontalAlignment="Center" Orientation="Horizontal">
-            <Button Classes="Button" Content="Применить" Width="120" Margin="5" Click="ApplyButton_Click"/>
-            <Button Classes="Button" Content="Отмена" Width="120" Margin="5" Click="CancelButton_Click"/>
+            <Button Classes="Button"
+                    Content="Применить"
+                    Width="120"
+                    Margin="5"
+                    Click="ApplyButton_Click"/>
+            <Button Classes="Button"
+                    Content="Отмена"
+                    Width="120"
+                    Margin="5"
+                    Click="CancelButton_Click"/>
         </StackPanel>
 
     </Grid>

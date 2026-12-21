@@ -21,31 +21,58 @@
         <StackPanel Grid.Row="0" Background="SkyBlue" x:Name="MenuBackgroundColor">
             <Menu>
                 <MenuItem Header="Операции" FontWeight="Bold">
-                    <MenuItem Header="Стоимость товара на складе" FontWeight="Bold" ToggleType="Radio" GroupName="Operation" x:Name="totalCostRadioButton" StaysOpenOnClick="True" IsChecked="{Binding TotalCostSelected, Mode=TwoWay}"/>
-                    <MenuItem Header="Критический остаток" FontWeight="Bold" ToggleType="Radio" GroupName="Operation" x:Name="criticalStockRadioButton" StaysOpenOnClick="True" IsChecked="{Binding CriticalStockSelected, Mode=TwoWay}"/>
-                    <MenuItem Header="Скидка 10%" FontWeight="Bold" ToggleType="CheckBox" x:Name="discountCheckBox" StaysOpenOnClick="True" IsChecked="{Binding DiscountSelected, Mode=TwoWay}"/>
+                    <MenuItem Header="Стоимость товара на складе"
+                              FontWeight="Bold"
+                              ToggleType="Radio"
+                              GroupName="Operation"
+                              x:Name="totalCostRadioButton"
+                              StaysOpenOnClick="True"
+                              IsChecked="{Binding TotalCostSelected, Mode=TwoWay}"/>
+                    <MenuItem Header="Критический остаток"
+                              FontWeight="Bold"
+                              ToggleType="Radio"
+                              GroupName="Operation"
+                              x:Name="criticalStockRadioButton"
+                              StaysOpenOnClick="True"
+                              IsChecked="{Binding CriticalStockSelected, Mode=TwoWay}"/>
+                    <MenuItem Header="Скидка 10%"
+                              FontWeight="Bold"
+                              ToggleType="CheckBox"
+                              x:Name="discountCheckBox"
+                              StaysOpenOnClick="True"
+                              IsChecked="{Binding DiscountSelected, Mode=TwoWay}"/>
                 </MenuItem>
                 <MenuItem Header="Настройки" FontWeight="Bold">
-                    <Button Content="Скрыть/Показать панель управления" Click="ToolPanelVisible_Click"></Button>
-                    <Button Content="Параметры" Click="Settings_Button_Click"></Button>
+                    <MenuItem Header="Скрыть/Показать панель управления" Click="ToolPanelVisible_Click"></MenuItem>
+                    <MenuItem Header="Параметры" Click="Settings_Button_Click"></MenuItem>
                 </MenuItem>
 
             </Menu>
         </StackPanel>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal" IsVisible="False" x:Name="toolPanel">
-            <ToggleButton Content="Стоимость товара на складе"
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    IsVisible="False"
+                    x:Name="toolPanel">
+
+            <ToggleButton x:Name="totalCostToolButton"
+                          Content="Стоимость товара на складе"
                           IsChecked="{Binding TotalCostSelected, Mode=TwoWay}"
                           Classes="ToolButton"/>
 
-            <ToggleButton Content="Критический остаток"
+            <ToggleButton x:Name="criticalStockToolButton"
+                          Content="Критический остаток"
                           IsChecked="{Binding CriticalStockSelected, Mode=TwoWay}"
                           Classes="ToolButton"/>
 
-            <ToggleButton Content="Скидка 10%"
+            <ToggleButton x:Name="discountToolButton"
+                          Content="Скидка 10%"
                           IsChecked="{Binding DiscountSelected, Mode=TwoWay}"
                           Classes="ToolButton"/>
+
         </StackPanel>
+
 
         <StackPanel Grid.Row="2">
             <StackPanel HorizontalAlignment="Center" Margin="20" Spacing="10" Width="410">
@@ -54,20 +81,17 @@
                 <StackPanel Orientation="Horizontal">
                     <Label Content="Название товара:" Classes="Input"></Label>
                     <TextBox Classes="Input"
-                             x:Name="productNameTextBox"
-                             Text="{Binding ProductName, Mode=TwoWay}"/>
+                             x:Name="productNameTextBox"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <Label Content="Цена товара:" Classes="Input"></Label>
                     <TextBox Classes="Input"
-                             x:Name="productPriceTextBox"
-                             Text="{Binding ProductPrice, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                             x:Name="productPriceTextBox"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <Label Content="Количество товара:" Classes="Input"></Label>
                     <TextBox Classes="Input"
-                             x:Name="productQuantityTextBox"
-                             Text="{Binding ProductQuantity, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                             x:Name="productQuantityTextBox"/>
                 </StackPanel>
             </StackPanel>
         </StackPanel>
@@ -79,11 +103,12 @@
             <StackPanel  HorizontalAlignment="Center" Width="410">
                 <StackPanel Orientation="Horizontal">
                     <Label Content="Результат:" Classes="Result"></Label>
+
                     <TextBlock x:Name="resultTextBlock"
                                Classes="Input"
-                               Text="{Binding Result}"
                                TextWrapping="Wrap"
                                Width="300"/>
+
                 </StackPanel>
             </StackPanel>
         </StackPanel>

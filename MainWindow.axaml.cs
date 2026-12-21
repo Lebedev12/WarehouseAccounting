@@ -1,88 +1,49 @@
-using Avalonia.Controls;
-using System.ComponentModel;
-using System.IO;
 
+using Avalonia.Controls;
+using System.IO;
 
 namespace WarehouseAccounting
 {
-    public partial class MainWindow : Window, INotifyPropertyChanged
+    public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
+
             DataContext = this;
 
             LoadSettings();
             ApplySettings();
         }
 
-        private string result = "";
+        // Результат расчёта
+        public string Result { get; set; } = "";
 
-        public string Result
-        {
-            get => result;
-            set
-            {
-                result = value;
-                OnPropertyChanged(nameof(Result));
-            }
-        }
-
-        private string productName = "";
-        private string productPrice = "";
-        private string productQuantity = "";
-
+        // Состояние выбранных операций
         private bool totalCostSelected;
         private bool criticalStockSelected;
         private bool discountSelected;
 
-        public string ProductName
-        {
-            get => productName;
-            set
-            {
-                productName = value;
-                OnPropertyChanged(nameof(ProductName));
-                Calculate();
-            }
-        }
-
-        public string ProductPrice
-        {
-            get => productPrice;
-            set
-            {
-                productPrice = value;
-                OnPropertyChanged(nameof(ProductPrice));
-                Calculate();
-            }
-        }
-
-        public string ProductQuantity
-        {
-            get => productQuantity;
-            set
-            {
-                productQuantity = value;
-                OnPropertyChanged(nameof(ProductQuantity));
-                Calculate();
-            }
-        }
 
         public bool TotalCostSelected
         {
             get => totalCostSelected;
             set
             {
+                if (totalCostSelected == value)
+                    return;
+
                 totalCostSelected = value;
-                OnPropertyChanged(nameof(TotalCostSelected));
+
+                // Синхронизация меню и панели инструментов
+                totalCostRadioButton.IsChecked = value;
+                totalCostToolButton.IsChecked = value;
 
                 if (value)
                 {
                     CriticalStockSelected = false;
+                    Calculate();
                 }
-
-                Calculate();
             }
         }
 
@@ -91,15 +52,20 @@ namespace WarehouseAccounting
             get => criticalStockSelected;
             set
             {
+                if (criticalStockSelected == value)
+                    return;
+
                 criticalStockSelected = value;
-                OnPropertyChanged(nameof(CriticalStockSelected));
+
+                // Синхронизация меню и панели инструментов
+                criticalStockRadioButton.IsChecked = value;
+                criticalStockToolButton.IsChecked = value;
 
                 if (value)
                 {
                     TotalCostSelected = false;
+                    Calculate();
                 }
-
-                Calculate();
             }
         }
 
@@ -108,89 +74,100 @@ namespace WarehouseAccounting
             get => discountSelected;
             set
             {
+                if (discountSelected == value)
+                    return;
+
                 discountSelected = value;
-                OnPropertyChanged(nameof(DiscountSelected));
-                Calculate();
+
+                // Синхронизация меню и панели инструментов
+                discountCheckBox.IsChecked = value;
+                discountToolButton.IsChecked = value;
+
+                if (totalCostSelected)
+                {
+                    Calculate();
+                }
             }
         }
 
-        public event PropertyChangedEventHandler? PropertyChanged;
 
-        private void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this,
-                new PropertyChangedEventArgs(propertyName));
-        }
-
+        // Выполнение расчёта
         private void Calculate()
         {
-            if (string.IsNullOrWhiteSpace(ProductName) ||
-                string.IsNullOrWhiteSpace(ProductPrice) ||
-                string.IsNullOrWhiteSpace(ProductQuantity))
+            string productName = productNameTextBox.Text ?? "";
+            string priceText = productPriceTextBox.Text ?? "";
+            string quantityText = productQuantityTextBox.Text ?? "";
+
+            if (string.IsNullOrWhiteSpace(productName) ||
+                string.IsNullOrWhiteSpace(priceText) ||
+                string.IsNullOrWhiteSpace(quantityText))
             {
-                Result = "Заполните все поля.";
+                resultTextBlock.Text = "Заполните все поля.";
                 return;
             }
 
-            if (!decimal.TryParse(ProductPrice, out decimal productPrice) ||
-                !int.TryParse(ProductQuantity, out int productQuantity))
+            if (!decimal.TryParse(priceText, out decimal productPrice) ||
+                !int.TryParse(quantityText, out int productQuantity))
             {
-                Result = "Введите корректные данные для цены и количества.";
-                return;
-            }
-
-            var totalcost = TotalCostSelected;
-            var criticalstock = CriticalStockSelected;
-            var discount = DiscountSelected;
-
-            if (totalcost == false && criticalstock == false)
-            {
-                Result = "Выберите тип операции.";
+                resultTextBlock.Text =
+                    "Введите корректные данные для цены и количества.";
                 return;
             }
 
             if (productPrice <= 0 || productQuantity < 0)
             {
-                Result = "Введите положительные значения для цены и количества.";
+                resultTextBlock.Text =
+                    "Введите положительные значения для цены и количества.";
                 return;
             }
 
-            if (productPrice > 0 && productQuantity >= 0 && totalcost == true)
+            // Расчёт общей стоимости
+            if (totalCostSelected)
             {
-                var sum = productPrice * productQuantity;
-                Result = $"{sum} руб.";
+                decimal sum = productPrice * productQuantity;
+
+                if (discountSelected)
+                {
+                    sum = sum * 0.9m;
+                }
+
+                resultTextBlock.Text = $"{sum} руб.";
+                return;
             }
 
-            if (productPrice > 0 && productQuantity >= 0 && totalcost == true && discount == true)
-            {
-                var sum = (productPrice * productQuantity) / 100 * 90;
-                Result = $"{sum} руб.";
-            }
-
-            if (productPrice > 0 && productQuantity >= 0 && criticalstock == true)
+            // Проверка критического остатка
+            if (criticalStockSelected)
             {
                 if (productQuantity < 5)
                 {
-                    Result = "Критический уровень запасов!";
+                    resultTextBlock.Text =
+                        "Критический уровень запасов!";
                 }
                 else
                 {
-                    Result = "Запасы в норме.";
+                    resultTextBlock.Text =
+                        "Запасы в норме.";
                 }
             }
         }
 
-        private void ToolPanelVisible_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void ToolPanelVisible_Click(
+            object? sender,
+            Avalonia.Interactivity.RoutedEventArgs e)
         {
             toolPanel.IsVisible = !toolPanel.IsVisible;
         }
 
+        // Настройки окна
         private string currentColor = "PowderBlue";
         private int currentWidth = 600;
 
-        private async void Settings_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private async void Settings_Button_Click(
+            object? sender,
+            Avalonia.Interactivity.RoutedEventArgs e)
         {
             var dialogWindow = new DialogWindow(currentColor, currentWidth);
+
             await dialogWindow.ShowDialog(this);
 
             if (dialogWindow.IsApplied)
@@ -199,32 +176,40 @@ namespace WarehouseAccounting
                 currentWidth = dialogWindow.WidthValue;
 
                 ApplySettings();
-
                 SaveSettings();
-
             }
         }
+
         private void ApplySettings()
         {
             Width = currentWidth;
 
             if (currentColor == "PowderBlue")
             {
-                BackgroundColor.Background = Avalonia.Media.Brushes.PowderBlue;
-                MenuBackgroundColor.Background = Avalonia.Media.Brushes.SkyBlue;
+                BackgroundColor.Background =
+                    Avalonia.Media.Brushes.PowderBlue;
+
+                MenuBackgroundColor.Background =
+                    Avalonia.Media.Brushes.SkyBlue;
             }
             else if (currentColor == "White")
             {
-                BackgroundColor.Background = Avalonia.Media.Brushes.White;
-                MenuBackgroundColor.Background = Avalonia.Media.Brushes.LightGray;
+                BackgroundColor.Background =
+                    Avalonia.Media.Brushes.White;
+
+                MenuBackgroundColor.Background =
+                    Avalonia.Media.Brushes.LightGray;
             }
             else if (currentColor == "Beige")
             {
-                BackgroundColor.Background = Avalonia.Media.Brushes.Beige;
-                MenuBackgroundColor.Background = Avalonia.Media.Brushes.SandyBrown;
+                BackgroundColor.Background =
+                    Avalonia.Media.Brushes.Beige;
 
+                MenuBackgroundColor.Background =
+                    Avalonia.Media.Brushes.SandyBrown;
             }
         }
+
         private void SaveSettings()
         {
             using var writer = new StreamWriter("settings.txt", false);
@@ -241,7 +226,9 @@ namespace WarehouseAccounting
 
                 if (lines.Length >= 2)
                 {
-                    if (lines[0] == "PowderBlue" || lines[0] == "White" || lines[0] == "Beige")
+                    if (lines[0] == "PowderBlue" ||
+                        lines[0] == "White" ||
+                        lines[0] == "Beige")
                     {
                         currentColor = lines[0];
                     }
@@ -249,15 +236,12 @@ namespace WarehouseAccounting
                     if (int.TryParse(lines[1], out int width))
                     {
                         if (width == 600 || width == 700 || width == 800)
+                        {
                             currentWidth = width;
+                        }
                     }
                 }
             }
         }
-        }
-
-
     }
-
-
-
+}
