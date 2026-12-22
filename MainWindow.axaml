@@ -35,6 +35,7 @@
                               x:Name="criticalStockRadioButton"
                               StaysOpenOnClick="True"
                               IsChecked="{Binding CriticalStockSelected, Mode=TwoWay}"/>
+                    <Separator></Separator>
                     <MenuItem Header="Скидка 10%"
                               FontWeight="Bold"
                               ToggleType="CheckBox"
